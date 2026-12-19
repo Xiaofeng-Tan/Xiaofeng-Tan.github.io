@@ -170,12 +170,12 @@
   <link rel="shortcut icon" href="/assets/img/0.png?0eff46118615bb79636421eaf5120e16">
 
 <link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e">
-<link rel="stylesheet" href="/assets/css/language.css?cb88c99a4fc29b532436d1cd94eb9e95">
-<link rel="stylesheet" href="/assets/css/mobile.css?0e6dc918314f2fe0c0f7c12f1de992c3">
+<link rel="stylesheet" href="/assets/css/language.css?9d0befd641cb0687b9cc87189fa66706">
+<link rel="stylesheet" href="/assets/css/mobile.css?35d8673e59af401b45b56fd84c0f9163">
 <link rel="stylesheet" href="/assets/css/github-stars.css?4f5049c9008022c52cc6cefe9b4fb618">
 
   <link rel="stylesheet" href="/assets/css/publication-venues.css?b3349b7c6712b0eee6b6e19615f842bc">
-  <link rel="stylesheet" href="/assets/css/homepage-refinements.css?3b6db8fb05397c70eca053f12b96f962">
+  <link rel="stylesheet" href="/assets/css/homepage-refinements.css?d70699f24cc838b787678ea7f81875bd">
 
 
 <link rel="canonical" href="https://xiaofeng-tan.github.io/">
@@ -269,6 +269,11 @@
             
           
           
+            <li class="nav-item section-picker" hidden>
+              <select id="section-picker" aria-label="Sections">
+                <option value="" disabled selected>Sections</option>
+              </select>
+            </li>
             
               <li class="nav-item section-nav-item">
                 <a href="#sec-news" class="nav-link section-nav-link" data-section="sec-news">News</a>
@@ -1207,7 +1212,8 @@ function revealAndCopyContact(button, text, label) {
   <!-- News -->
   
     <h2 id="sec-news" class="section-title">
-      <span>👀 News</span>
+      <span data-language="en" lang="en">News</span>
+      <span data-language="zh" lang="zh-CN">最新动态</span>
     </h2>
     <div class="news">
   
@@ -1216,6 +1222,25 @@ function revealAndCopyContact(button, text, label) {
       <table class="table table-sm table-borderless">
         
         
+        
+          <tr>
+            <th scope="row" style="width: 20%; color: #666;">Dec 17, 2026</th>
+            <td class="news-item-text">
+              
+              
+              
+                <span class="news-tag" data-language="en" lang="en">Research</span>
+                <span class="news-tag" data-language="zh" lang="zh-CN">研究</span>
+              
+              
+                
+                  <span class="news-content" data-language="en" lang="en">🎉 Two papers accepted at <strong>ICLR 2027</strong>: <a href="https://openreview.net/forum?id=rDGEZVbqqc" rel="external nofollow noopener" target="_blank">Getting Space Right</a> (first author) and <a href="https://openreview.net/forum?id=En7eV0AnzL" rel="external nofollow noopener" target="_blank">Think with Motion</a> (co-first author).
+</span>
+                  <span class="news-content" data-language="zh" lang="zh-CN">🎉 两篇论文获 <strong>ICLR 2027</strong> 录用：<a href="https://openreview.net/forum?id=rDGEZVbqqc" rel="external nofollow noopener" target="_blank">Getting Space Right</a>（第一作者）和 <a href="https://openreview.net/forum?id=En7eV0AnzL" rel="external nofollow noopener" target="_blank">Think with Motion</a>（共同一作）。</span>
+                
+              
+            </td>
+          </tr>
         
           <tr>
             <th scope="row" style="width: 20%; color: #666;">Oct 22, 2026</th>
@@ -1531,7 +1556,7 @@ function revealAndCopyContact(button, text, label) {
   <!-- Education Experience - Logo Timeline Style -->
   <div class="timeline-section education-section">
     <h2 id="sec-education" class="section-title">
-      <span>👨🏻‍🎓 Education Experience</span>
+      <span>Education Experience</span>
     </h2>
     <p class="timeline-expand-hint">Click a school below to expand details.</p>
 
@@ -1543,7 +1568,11 @@ function revealAndCopyContact(button, text, label) {
           <div class="logo-text-group">
             <span class="logo-label">Southeast University</span>
             <span class="logo-role">Master</span>
-            <span class="logo-year">2024 - 2027 (Expected)</span>
+            <span class="logo-meta-row">
+              <span class="logo-year">2024 - 2027 (Expected)</span>
+              <span class="logo-location">🇨🇳
+                  Nanjing, China</span>
+            </span>
           </div>
         </div>
       
@@ -1552,7 +1581,11 @@ function revealAndCopyContact(button, text, label) {
           <div class="logo-text-group">
             <span class="logo-label">Shenzhen University</span>
             <span class="logo-role">Dual Bachelor</span>
-            <span class="logo-year">2020 - 2024</span>
+            <span class="logo-meta-row">
+              <span class="logo-year">2020 - 2024</span>
+              <span class="logo-location">🇨🇳
+                  Shenzhen, China</span>
+            </span>
           </div>
         </div>
       
@@ -1693,7 +1726,7 @@ function revealAndCopyContact(button, text, label) {
   <!-- Research Experience - Logo Timeline Style -->
   <div class="timeline-section">
     <h2 id="sec-research" class="section-title">
-      <span>🔬 Research Experience</span>
+      <span>Research Experience</span>
     </h2>
     <p class="timeline-expand-hint">Click an institution below to expand details.</p>
 
@@ -1719,7 +1752,7 @@ function revealAndCopyContact(button, text, label) {
             <span class="logo-lab-at">HY @ Tencent</span>
             <span class="logo-role">Research intern</span>
             <span class="logo-meta-row">
-              <span class="logo-year">2026.03 - Present</span>
+              <span class="logo-year">2026.03 - 2026.11</span>
               <span class="logo-location">🇨🇳
                   Shenzhen, CN</span>
             </span>
@@ -1864,7 +1897,7 @@ function revealAndCopyContact(button, text, label) {
               </div>
               <div class="detail-tags">
                 <span class="detail-tag">Research intern</span>
-                <span class="detail-tag">2026.03 - Present</span>
+                <span class="detail-tag">2026.03 - 2026.11</span>
               </div>
             </div>
             <div class="detail-fields detail-fields--research">
@@ -1898,6 +1931,17 @@ function revealAndCopyContact(button, text, label) {
                 </div>
               
 
+              
+                <div class="detail-field detail-field--wide">
+                  <span class="detail-field-label">Works</span>
+                  <span class="detail-field-value">
+                    
+                      
+                        <a href="https://xiaofeng-tan.github.io/projects/spatialcritic/" target="_blank" class="output-link">Getting Space Right (ICLR'27)</a>
+                      
+                    
+                  </span>
+                </div>
               
             </div>
           </div>
@@ -2132,7 +2176,11 @@ function revealAndCopyContact(button, text, label) {
                       
                     
                       
-                        <a href="https://xiaofeng-tan.github.io/projects/MotionRFT/index.html" target="_blank" class="output-link">MotionRFT (TPAMI'26)</a>
+                        <a href="https://xiaofeng-tan.github.io/projects/MotionRFT/index.html" target="_blank" class="output-link">MotionRFT (TPAMI'26)</a>, 
+                      
+                    
+                      
+                        <a href="https://openreview.net/forum?id=En7eV0AnzL" target="_blank" class="output-link" rel="external nofollow noopener">Think with Motion (ICLR'27)</a>
                       
                     
                   </span>
@@ -2220,8 +2268,8 @@ function revealAndCopyContact(button, text, label) {
 
   <!-- Research Summary -->
   <h2 id="sec-research-summary" class="section-title">
-  <span data-language="en" lang="en">🧭 Research Summary</span>
-  <span data-language="zh" lang="zh-CN">🧭 研究总结</span>
+  <span data-language="en" lang="en">Research Summary</span>
+  <span data-language="zh" lang="zh-CN">研究总结</span>
 </h2>
 <div class="research-summary-section">
   <div class="clearfix research-summary">
@@ -2258,6 +2306,8 @@ function revealAndCopyContact(button, text, label) {
             fine-tuning; and <a href="/projects/EasyTune/index.html">EasyTune</a> (ICLR 2026) improves alignment with
             substantially less memory. Building on this, <a href="/projects/MotionRFT/index.html">MotionRFT</a> (IEEE TPAMI
             2026) extends post-training across motion representations, improving HY Motion’s FID by 23.3%.
+            In <a href="https://openreview.net/forum?id=En7eV0AnzL" rel="external nofollow noopener" target="_blank">Think with Motion</a> (ICLR 2027), we model each person's motion separately
+            from their relative geometry to unify motion understanding and generation for individuals and interacting pairs.
           </p>
         </li>
         <li class="research-trajectory__item">
@@ -2315,12 +2365,12 @@ function revealAndCopyContact(button, text, label) {
 </span>
 </div>
           <p>
-            At <strong>Tencent HY</strong>, I study the reliability of reward supervision and learning progression, collaborating with Jiaxin Lin at
+            At <strong>Tencent HY</strong>, I studied the reliability of reward supervision and learning progression, collaborating with Jiaxin Lin at
             <strong>Tencent</strong>, and with Prof. <a href="https://faculty.ucmerced.edu/mhyang/" rel="external nofollow noopener" target="_blank">Ming-Hsuan Yang</a>,
             <a href="https://yuanhaobo.me/" rel="external nofollow noopener" target="_blank">Haobo Yuan</a>, and <a href="https://vllab.ucmerced.edu/people/" rel="external nofollow noopener" target="_blank">Tiancheng Shen</a> as a remote visiting
-            student at <strong>UC Merced</strong>. Our <a href="/projects/spatialcritic/">SpatialCritic</a> (ICLR 2027, average rating 3.33, under
-            review) addresses these challenges in spatial generation, achieving 95.08% spatial-preference verification accuracy on our SpaRW-Eval
-            benchmark.
+            student at <strong>UC Merced</strong>. In <a href="/projects/spatialcritic/">Getting Space Right</a>
+            (<a href="https://openreview.net/forum?id=rDGEZVbqqc" rel="external nofollow noopener" target="_blank">ICLR 2027</a>), our SpatialCritic uses visual tools to verify spatial relations
+            in generated images, achieving 95.08% spatial-preference verification accuracy on SpaRW-Eval.
           </p>
         </li>
       </ol>
@@ -2383,6 +2433,7 @@ function revealAndCopyContact(button, text, label) {
             2025）应对偏好对稀缺与采样偏差；<a href="https://wengwanjiang.github.io/ReAlign-page/" rel="external nofollow noopener" target="_blank">ReAlign</a>（AAAI
             2026）无需微调即可对齐预训练生成模型；<a href="/projects/EasyTune/index.html">EasyTune</a>（ICLR
             2026）在提升对齐效果的同时大幅降低显存开销。在此基础上，<a href="/projects/MotionRFT/index.html">MotionRFT</a>（IEEE TPAMI 2026）将后训练拓展至不同动作表示，使 HY Motion 的 FID 改善 23.3%。
+            在 <a href="https://openreview.net/forum?id=En7eV0AnzL" rel="external nofollow noopener" target="_blank">Think with Motion</a>（ICLR 2027）中，我们将每个人的动作与人物间的相对几何关系分开表示，在同一框架中实现单人和双人交互动作的理解与生成。
           </p>
         </li>
         <li class="research-trajectory__item">
@@ -2439,9 +2490,8 @@ function revealAndCopyContact(button, text, label) {
           <p>
             在 <strong>Tencent HY</strong>，我进一步研究奖励监督的可靠性与学习进程，与 <strong>Tencent</strong> 的 Jiaxin Lin
             合作，并以远程访问学生身份与 <strong>UC Merced</strong> 的
-            <a href="https://faculty.ucmerced.edu/mhyang/" rel="external nofollow noopener" target="_blank">Ming-Hsuan Yang</a> 教授、<a href="https://yuanhaobo.me/" rel="external nofollow noopener" target="_blank">Haobo Yuan</a>、<a href="https://vllab.ucmerced.edu/people/" rel="external nofollow noopener" target="_blank">Tiancheng Shen</a> 合作。我们提出的
-            <a href="/projects/spatialcritic/">SpatialCritic</a>（ICLR 2027 在审，
-            评审均分 3.33）针对空间生成中的这些问题，在我们构建的空间偏好评测基准 SpaRW-Eval 上实现 95.08% 的验证准确率。
+            <a href="https://faculty.ucmerced.edu/mhyang/" rel="external nofollow noopener" target="_blank">Ming-Hsuan Yang</a> 教授、<a href="https://yuanhaobo.me/" rel="external nofollow noopener" target="_blank">Haobo Yuan</a>、<a href="https://vllab.ucmerced.edu/people/" rel="external nofollow noopener" target="_blank">Tiancheng Shen</a> 合作。在
+            <a href="/projects/spatialcritic/">Getting Space Right</a>（<a href="https://openreview.net/forum?id=rDGEZVbqqc" rel="external nofollow noopener" target="_blank">ICLR 2027</a>）中，我们提出 SpatialCritic，利用视觉工具核验生成图像中的空间关系，在 SpaRW-Eval 上达到 95.08% 的空间偏好判断准确率。
           </p>
         </li>
       </ol>
@@ -2481,7 +2531,7 @@ function revealAndCopyContact(button, text, label) {
   <!-- Selected papers -->
   
     <h2 id="sec-publications" class="section-title">
-      <span>📖 Selected Publications</span>
+      <span>Selected Publications</span>
     </h2>
     
 
@@ -2494,10 +2544,10 @@ function revealAndCopyContact(button, text, label) {
 <div class="publication-summary" aria-label="Publication overview / 成果概览">
   <div class="publication-summary__header">
     <div class="publication-summary__header-copy">
-      <span class="publication-summary__count" data-language="en" lang="en">7 accepted · 2 under review</span>
-      <span class="publication-summary__count" data-language="zh" lang="zh-CN">7 篇已录用 · 2 篇在投</span>
-      <span class="publication-summary__count" data-language="en" lang="en">5 accepted papers listed first in the author list (including co-first authorship)</span>
-      <span class="publication-summary__count" data-language="zh" lang="zh-CN">5 篇已录用论文在作者列表中排名第一（含共同一作）</span>
+      <span class="publication-summary__count" data-language="en" lang="en">9 accepted · 1 under review</span>
+      <span class="publication-summary__count" data-language="zh" lang="zh-CN">9 篇已录用 · 1 篇在投</span>
+      <span class="publication-summary__count" data-language="en" lang="en">6 accepted papers listed first in the author list (including co-first authorship)</span>
+      <span class="publication-summary__count" data-language="zh" lang="zh-CN">6 篇已录用论文在作者列表中排名第一（含共同一作）</span>
       <span class="publication-summary__legend" data-language="en" lang="en">Underlined = first / co-first / first student author</span>
       <span class="publication-summary__legend" data-language="zh" lang="zh-CN">下划线 = 一作 / 共同一作 / 学生一作</span>
     </div>
@@ -2515,7 +2565,7 @@ function revealAndCopyContact(button, text, label) {
           <span id="publication-filter-current">All topics</span>
         </span>
       </span>
-      <span id="publication-filter-count" class="publication-filter-count" aria-hidden="true">9</span>
+      <span id="publication-filter-count" class="publication-filter-count" aria-hidden="true">10</span>
       <span class="publication-filter-chevron" aria-hidden="true"></span>
       <span class="publication-filter-select">
         <select id="publication-topic-select" aria-controls="publication-results" aria-label="Filter publications by topic">
@@ -2597,8 +2647,28 @@ function revealAndCopyContact(button, text, label) {
                 <span data-language="en" lang="en">ICLR</span>
                 <span data-language="zh" lang="zh-CN">ICLR</span>
                 
+                  <span class="publication-summary__venue-count">×3</span>
+                
               </span>
               <span class="publication-summary__papers">
+                
+                  
+                  
+                  <span class="publication-summary__paper">
+                    
+                      <a class="overview-primary" href="/projects/spatialcritic/" title="ICLR 2027 · First author / 一作">Getting Space Right</a>
+                    
+                    
+                  </span>
+                
+                  
+                  
+                  <span class="publication-summary__paper">
+                    
+                      <a class="overview-primary" href="https://openreview.net/forum?id=En7eV0AnzL" title="ICLR 2027 · Co-first author / 共同一作" rel="external nofollow noopener" target="_blank">Think with Motion</a>
+                    
+                    
+                  </span>
                 
                   
                   
@@ -2732,7 +2802,7 @@ function revealAndCopyContact(button, text, label) {
       <span class="publication-summary__row-label">
         <span data-language="en" lang="en">Under review</span>
         <span data-language="zh" lang="zh-CN">在投</span>
-        <span class="publication-summary__venue-count">×2</span>
+        <span class="publication-summary__venue-count">×1</span>
       </span>
       <div class="publication-summary__row-content">
         <span class="publication-summary__papers">
@@ -2742,14 +2812,6 @@ function revealAndCopyContact(button, text, label) {
             <span class="publication-summary__paper">
               
                 <a class="overview-primary" href="/projects/ConsistentRFT/" title=" · First author / 一作">Consistent-RFT</a>
-              
-            </span>
-          
-            
-            
-            <span class="publication-summary__paper">
-              
-                <a class="overview-primary" href="/projects/spatialcritic/" title="ICLR 2027 (under review, 4/3/3 after rebuttal, top 3.6%) · First author / 一作">Getting Space Right</a>
               
             </span>
           
@@ -2768,6 +2830,143 @@ function revealAndCopyContact(button, text, label) {
     </summary>
     <div class="pub-category__body">
       <div class="publications highlighted-publications">
+        <ol class="bibliography"><li>
+<div class="row" data-paper-key="tan2027spatial" data-paper-topics="rl aigc">
+  
+    <div class="col col-sm-2 abbr">
+      
+        
+          
+          
+
+
+
+<figure>
+  <picture>
+    <!-- Auto scaling with imagemagick -->
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/spatial-fig4.webp" sizes="200px">
+    
+    <img src="/assets/img/publication_preview/spatial-fig4.webp" class="preview z-depth-1 rounded" width="100%" height="auto" alt="spatial-fig4.webp" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </source></picture>
+
+  
+</figure>
+
+        
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="tan2027spatial" class="col-sm-8">
+    <!-- Title -->
+    <div class="title">Getting Space Right: Agentic Rewards for Image Generation</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Xiaofeng
+            Tan</em>, Jiaxin
+            Lin, Haobo
+            Yuan, Tiancheng
+            Shen, Zihan
+            Su, Rui
+            Chen, Hongsong
+            Wang, and Ming-Hsuan
+            Yang
+      
+    </div>
+
+    
+    
+    
+      <!-- Journal/Book title and date -->
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <div class="periodical">
+        
+        <span class="venue-abbr" style="color: #00A1E9;">ICLR
+              2027</span><span class="venue-separator">|</span>
+          <span class="publication-venue-text"><em>In International Conference on Learning Representations</em></span>
+        <span class="ccf-badge ccf-badge-ccfa">CCF-A</span><span class="core-badge core-badge-coreastar">CORE-A*</span>
+</div>
+      <div class="periodical">
+        
+      </div>
+    
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+        <a href="http://arxiv.org/abs/2610.14852" class="btn-arxiv btn btn-sm z-depth-0" role="button" target="_blank" rel="external nofollow noopener"><i class="ai ai-arxiv"></i> arXiv</a>
+      
+      
+      
+      
+        
+          <a href="https://arxiv.org/pdf/2610.14852" class="btn-pdf btn btn-sm z-depth-0" role="button" target="_blank" rel="external nofollow noopener"><i class="fas fa-file-pdf"></i> PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+        
+          <a href="/projects/spatialcritic/" class="btn-website btn btn-sm z-depth-0" role="button" target="_blank"><i class="fas fa-globe"></i> Website</a>
+        
+      
+      
+        <a href="https://openreview.net/forum?id=rDGEZVbqqc" class="btn-openreview btn btn-sm z-depth-0" role="button" target="_blank" rel="external nofollow noopener"><i class="fas fa-comments"></i> OpenReview</a>
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li></ol>
         <ol class="bibliography"><li>
 <div class="row" data-paper-key="tan2026pec" data-paper-topics="rl aigc">
   
@@ -3081,6 +3280,132 @@ function revealAndCopyContact(button, text, label) {
     <div class="pub-category__body">
       <div class="publications">
         <ol class="bibliography">
+<li>
+<div class="row" data-paper-key="shen2027thinkwithmotion" data-paper-topics="aigc human">
+  
+    <div class="col col-sm-2 abbr">
+      
+        
+          
+          
+
+
+
+<figure>
+  <picture>
+    <!-- Auto scaling with imagemagick -->
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/think-with-motion-fig4.webp" sizes="200px">
+    
+    <img src="/assets/img/publication_preview/think-with-motion-fig4.webp" class="preview z-depth-1 rounded" width="100%" height="auto" alt="think-with-motion-fig4.webp" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </source></picture>
+
+  
+</figure>
+
+        
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="shen2027thinkwithmotion" class="col-sm-8">
+    <!-- Title -->
+    <div class="title">Think with Motion: A Unified Understanding and Generation Framework for Individual and Interactive Human Motion</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Keming
+            Shen*, <em>Xiaofeng
+            Tan*</em>, Bizhu
+            Wu, Wanjiang
+            Weng, Zehai
+            Niu, Hongsong
+            Wang, and Linlin
+            Shen
+      
+    </div>
+
+    
+    
+    
+      <!-- Journal/Book title and date -->
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <div class="periodical">
+        
+        <span class="venue-abbr" style="color: #00A1E9;">ICLR
+              2027</span><span class="venue-separator">|</span>
+          <span class="publication-venue-text"><em>In International Conference on Learning Representations</em></span>
+        <span class="ccf-badge ccf-badge-ccfa">CCF-A</span><span class="core-badge core-badge-coreastar">CORE-A*</span>
+</div>
+      <div class="periodical">
+        
+      </div>
+    
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+        <a href="https://openreview.net/forum?id=En7eV0AnzL" class="btn-openreview btn btn-sm z-depth-0" role="button" target="_blank" rel="external nofollow noopener"><i class="fas fa-comments"></i> OpenReview</a>
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
 <li>
 <div class="row" data-paper-key="tan2024sopo" data-paper-topics="rl aigc human">
   
@@ -3818,8 +4143,7 @@ function revealAndCopyContact(button, text, label) {
     </summary>
     <div class="pub-category__body">
       <div class="publications">
-        <ol class="bibliography">
-<li>
+        <ol class="bibliography"><li>
 <div class="row" data-paper-key="tan2025consistentrft" data-paper-topics="rl aigc">
   
     <div class="col col-sm-2 abbr">
@@ -3967,143 +4291,7 @@ function revealAndCopyContact(button, text, label) {
     
   </div>
 </div>
-</li>
-<li>
-<div class="row" data-paper-key="tan2027spatial" data-paper-topics="rl aigc">
-  
-    <div class="col col-sm-2 abbr">
-      
-        
-          
-          
-
-
-
-<figure>
-  <picture>
-    <!-- Auto scaling with imagemagick -->
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    
-      <source class="responsive-img-srcset" srcset="/assets/img/publication_preview/spatial-fig4.webp" sizes="200px">
-    
-    <img src="/assets/img/publication_preview/spatial-fig4.webp" class="preview z-depth-1 rounded" width="100%" height="auto" alt="spatial-fig4.webp" data-zoomable loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
-  </source></picture>
-
-  
-</figure>
-
-        
-      
-    </div>
-  
-
-  <!-- Entry bib key -->
-  <div id="tan2027spatial" class="col-sm-8">
-    <!-- Title -->
-    <div class="title">Getting Space Right: Agentic Rewards for Image Generation</div>
-    <!-- Author -->
-    <div class="author">
-      
-
-      
-      <em>Xiaofeng
-            Tan</em>, Jiaxin
-            Lin, Haobo
-            Yuan, Tiancheng
-            Shen, Zihan
-            Su, Rui
-            Chen, Hongsong
-            Wang, and Ming-Hsuan
-            Yang
-      
-    </div>
-
-    
-    
-    
-      <!-- Journal/Book title and date -->
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      <div class="periodical periodical--review">
-        
-        
-            <span class="venue-abbr">UR
-              2026</span><span class="venue-separator">|</span>
-          <span class="publication-venue-text"><em>Under Review (ICLR 2027)</em></span>
-        </div>
-      <div class="periodical">
-        Ratings: 4 / 3 / 3 after rebuttal (avg 3.33, top 3.6 percent of all scored ICLR 2027 submissions); initial ratings 2 / 3 / 3.
-      </div>
-    
-
-    <!-- Links/Buttons -->
-    <div class="links">
-      
-      
-      
-      
-        <a href="http://arxiv.org/abs/2610.14852" class="btn-arxiv btn btn-sm z-depth-0" role="button" target="_blank" rel="external nofollow noopener"><i class="ai ai-arxiv"></i> arXiv</a>
-      
-      
-      
-      
-        
-          <a href="https://arxiv.org/pdf/2610.14852" class="btn-pdf btn btn-sm z-depth-0" role="button" target="_blank" rel="external nofollow noopener"><i class="fas fa-file-pdf"></i> PDF</a>
-        
-      
-      
-      
-      
-      
-      
-      
-      
-        
-          <a href="/projects/spatialcritic/" class="btn-website btn btn-sm z-depth-0" role="button" target="_blank"><i class="fas fa-globe"></i> Website</a>
-        
-      
-      
-      
-      
-    </div>
-    
-      
-      
-
-      
-      
-
-      
-      
-
-      
-      
-      
-    
-
-    
-
-    
-
-    
-
-    
-  </div>
-</div>
-</li>
-</ol>
+</li></ol>
         <ol class="bibliography"></ol>
       </div>
     </div>
@@ -4114,7 +4302,7 @@ function revealAndCopyContact(button, text, label) {
 
   <!-- Service -->
   <h2 id="sec-service" class="section-title">
-    <span>📋 Service</span>
+    <span>Service</span>
   </h2>
   <div class="service-section">
     <ul class="service-list">
@@ -4133,9 +4321,9 @@ function revealAndCopyContact(button, text, label) {
   <!-- Selected Honors -->
   
     <h2 id="sec-honors" class="section-title">
-      <span>🌟 Selected Honors</span>
+      <span>Selected Honors</span>
     </h2>
-    <details class="honors-disclosure">
+    <details class="honors-disclosure" aria-labelledby="sec-honors">
       <summary class="section-disclosure-control">
         <span class="pub-category__hint">
   <span class="pub-category__hint-expand">
@@ -4205,8 +4393,8 @@ function revealAndCopyContact(button, text, label) {
                   <details class="compact-card">
                     <summary>
                       <span class="compact-title">
-                        <span data-language="en" lang="en">President’s Scholarship<br>(SEU Special Award)</span>
-                        <span data-language="zh" lang="zh-CN">校长奖学金<br>（东南大学特奖）</span> </span><span class="year">2026</span>
+                        <span data-language="en" lang="en">President’s Scholarship (SEU Special Award)</span>
+                        <span data-language="zh" lang="zh-CN">校长奖学金（东南大学特奖）</span> </span><span class="year">2026</span>
                     </summary>
                     <div class="compact-card-body">
                       <span data-language="en" lang="en">Southeast University · 10 of ~19,500 master's students (~0.051%)</span>
@@ -4304,8 +4492,8 @@ function revealAndCopyContact(button, text, label) {
                   <details class="compact-card">
                     <summary>
                       <span class="compact-title">
-                        <span data-language="en" lang="en">LiYuan Star<br>(SZU Special Award)</span>
-                        <span data-language="zh" lang="zh-CN">荔园之星<br>（深圳大学特等奖）</span> </span><span class="year">2022, 2023</span>
+                        <span data-language="en" lang="en">LiYuan Star (SZU Special Award)</span>
+                        <span data-language="zh" lang="zh-CN">荔园之星（深圳大学特等奖）</span> </span><span class="year">2022, 2023</span>
                     </summary>
                     <div class="compact-card-body">
                       <span data-language="en" lang="en">Shenzhen University · ¥20,000</span>
@@ -4337,8 +4525,7 @@ function revealAndCopyContact(button, text, label) {
 
   <!-- Misc -->
   <h2 id="sec-life" class="section-title">
-    <span data-language="en" lang="en">🏠 Misc</span>
-    <span data-language="zh" lang="zh-CN">🏠 生活</span>
+    <span>Misc</span>
   </h2>
   <details class="misc-section">
     <summary class="section-disclosure-control">
@@ -4499,7 +4686,7 @@ function revealAndCopyContact(button, text, label) {
   <!-- Page-level Last Updated -->
   <div class="page-last-updated">
     <i class="fas fa-clock" aria-hidden="true"></i>
-    <span>Last updated: <time datetime="2026-12-19T08:05:34+00:00">December 19, 2026</time></span>
+    <span>Last updated: <time datetime="2026-12-19T08:30:21+00:00">December 19, 2026</time></span>
   </div>
 </article>
 
@@ -4521,8 +4708,8 @@ function revealAndCopyContact(button, text, label) {
 </div>
 
 <!-- About-page custom scripts: mascot, scroll-spy subnav, education/research toggles, oneko (disabled) -->
-<script src="/assets/js/disclosure.js?4520eca9c9cc5dd82c94c5fff351cd78" defer></script>
-<script src="/assets/js/custom.js?338a7dcb31b5e91434eee7cc40eb170b" defer></script>
+<script src="/assets/js/disclosure.js?34815a3d8e483aab28f5d0fc1311671d" defer></script>
+<script src="/assets/js/custom.js?9d66b462ff0045a1ec908030a82f9c06" defer></script>
 
 <!-- Build: 2025-12-12 -->
 
