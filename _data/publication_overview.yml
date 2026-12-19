@@ -21,6 +21,17 @@
   en: ICLR
   zh: ICLR
   papers:
+    - name: Getting Space Right
+      venue: ICLR 2027
+      role_en: First author
+      role_zh: 一作
+      listed_first: true
+      url: /projects/spatialcritic/
+    - name: Think with Motion
+      venue: ICLR 2027
+      role_en: Co-first author
+      role_zh: 共同一作
+      url: https://openreview.net/forum?id=En7eV0AnzL
     - name: EasyTune
       venue: ICLR 2026
       role_en: Co-first author
@@ -76,8 +87,3 @@
       role_en: First author
       role_zh: 一作
       url: /projects/ConsistentRFT/
-    - name: Getting Space Right
-      url: /projects/spatialcritic/
-      venue: ICLR 2027 (under review, 4/3/3 after rebuttal, top 3.6%)
-      role_en: First author
-      role_zh: 一作

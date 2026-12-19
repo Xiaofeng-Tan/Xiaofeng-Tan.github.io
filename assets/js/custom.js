@@ -4,8 +4,6 @@
 // ============================================================================
 
 // ========== Block 1: Education / Research detail toggles ==========
-const TIMELINE_TRANSITION_MS = 420;
-
 function prefersReducedMotion() {
   return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
@@ -23,30 +21,10 @@ function placeDetailAfterLogoRow(detail, clickedItem, logoItems) {
   lastItemInRow.insertAdjacentElement("afterend", detail);
 }
 
-function restoreDetailAfterCollapse(detail, section) {
-  if (prefersReducedMotion()) {
-    if (!detail.classList.contains("active") && detail.parentElement !== section) section.appendChild(detail);
-    return;
-  }
-
-  let settled = false;
-  const restore = () => {
-    if (settled) return;
-    settled = true;
-    detail.removeEventListener("transitionend", onTransitionEnd);
-    if (!detail.classList.contains("active") && detail.parentElement !== section) section.appendChild(detail);
-  };
-  const onTransitionEnd = (event) => {
-    if (event.target === detail && event.propertyName === "grid-template-rows") restore();
-  };
-
-  detail.addEventListener("transitionend", onTransitionEnd);
-  window.setTimeout(restore, TIMELINE_TRANSITION_MS + 80);
-}
-
 function toggleTimelineDetail(kind, index) {
   const detail = document.getElementById(kind + "-detail-" + index);
-  if (!detail) return;
+  const controller = window.SiteDisclosure.get(detail);
+  if (!controller) return;
 
   const section = detail.closest(".timeline-section");
   if (!section) return;
@@ -55,31 +33,15 @@ function toggleTimelineDetail(kind, index) {
   const clickedItem = section.querySelector('.logo-item[data-index="' + index + '"]');
   if (!clickedItem) return;
 
-  const wasActive = detail.classList.contains("active");
-  const activeDetails = Array.from(section.querySelectorAll(".detail-card.active"));
-
-  activeDetails.forEach((card) => {
-    card.classList.remove("active");
-    restoreDetailAfterCollapse(card, section);
-  });
-  logoItems.forEach((item) => {
-    item.classList.remove("active");
-    item.setAttribute("aria-expanded", "false");
-  });
-
-  if (wasActive) return;
-
-  placeDetailAfterLogoRow(detail, clickedItem, logoItems);
-  clickedItem.classList.add("active");
-  clickedItem.setAttribute("aria-expanded", "true");
-
-  // Two frames ensure the collapsed state is committed before expansion,
-  // avoiding the occasional one-frame "pop" on Safari and Chromium.
-  window.requestAnimationFrame(() => {
-    window.requestAnimationFrame(() => {
-      if (clickedItem.getAttribute("aria-expanded") === "true") detail.classList.add("active");
+  if (!controller.open) {
+    // Moving a panel mid-collapse would interrupt its running animation.
+    if (detail.hidden) placeDetailAfterLogoRow(detail, clickedItem, logoItems);
+    section.querySelectorAll(".detail-card.active").forEach((card) => {
+      const other = window.SiteDisclosure.get(card);
+      if (other?.open) other.setOpen(false);
     });
-  });
+  }
+  controller.toggle();
 }
 
 // Toggle education detail
@@ -93,6 +55,8 @@ function toggleResearchDetail(index) {
 }
 
 document.querySelectorAll('.logo-item[role="button"]').forEach((item) => {
+  const panel = document.getElementById(item.getAttribute("aria-controls"));
+  if (panel) window.SiteDisclosure.enhanceTimeline(panel, item);
   item.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
@@ -123,7 +87,7 @@ document.querySelectorAll('.logo-item[role="button"]').forEach((item) => {
 
   document
     .querySelectorAll(
-      "details.compact-card, details.pub-category, details.misc-section, details.honors-disclosure, details.publication-overview-group, details.research-summary-section"
+      "details.compact-card, details.pub-category, details.misc-section, details.publication-overview-group, details.research-summary-section"
     )
     .forEach((details) => {
       if (details.classList.contains("compact-card")) return;
@@ -166,6 +130,7 @@ document.querySelectorAll('.logo-item[role="button"]').forEach((item) => {
   const currentLabel = toolbar.querySelector("#publication-filter-current");
   const currentCount = toolbar.querySelector("#publication-filter-count");
   const options = Array.from(select.options);
+  const styledPicker = CSS.supports("appearance: base-select") && CSS.supports("selector(::picker(select))");
   const papers = Array.from(results.querySelectorAll("[data-paper-key]"))
     .map((row) => ({
       key: row.dataset.paperKey,
@@ -200,7 +165,12 @@ document.querySelectorAll('.logo-item[role="button"]').forEach((item) => {
     const chinese = document.documentElement.lang === "zh-CN";
     options.forEach((option) => {
       const label = option.dataset[chinese ? "labelZh" : "labelEn"];
-      option.textContent = `${label} (${count(option.value)})`;
+      const total = count(option.value);
+      const description = `${label} (${total})`;
+      // System pickers need the count in the text; styled pickers align it separately.
+      option.textContent = styledPicker ? label : description;
+      option.dataset.count = total;
+      option.setAttribute("aria-label", description);
     });
     select.setAttribute("aria-label", chinese ? "按主题筛选论文" : "Filter publications by topic");
     updateFilterDisplay();
@@ -241,6 +211,19 @@ document.querySelectorAll('.logo-item[role="button"]').forEach((item) => {
   updateOptions();
   toolbar.hidden = false;
 })();
+
+// Center the wide PEC figure on the citation, excluding its expandable abstract.
+const pec = document.getElementById("tan2026pec");
+const pecLinks = pec?.querySelector(".links");
+if (pecLinks && window.ResizeObserver) {
+  const observer = new ResizeObserver(() => {
+    const height = pecLinks.getBoundingClientRect().bottom - pec.getBoundingClientRect().top;
+    if (height > 0) pec.parentElement.style.setProperty("--citation-height", `${height}px`);
+  });
+  Array.from(pec.children).forEach((part) => {
+    if (!part.classList.contains("hidden")) observer.observe(part);
+  });
+}
 
 // ========== Block 2: Mascot (Doraemon / Tom & Jerry) ==========
 (function () {
@@ -874,15 +857,31 @@ document.querySelectorAll('.logo-item[role="button"]').forEach((item) => {
   const sectionIds = Array.from(navLinks).map((link) => link.getAttribute("data-section"));
   const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
+  function scrollToSection(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+  }
+
+  // Build the phone picker from the rendered links, including conditional sections.
+  const picker = document.getElementById("section-picker");
+  if (picker) {
+    const updatePicker = () => {
+      picker.options.length = 1;
+      navLinks.forEach((link) => picker.add(new Option(link.textContent.trim(), link.dataset.section)));
+    };
+    updatePicker();
+    document.addEventListener("site-language-changed", updatePicker);
+    picker.addEventListener("change", () => {
+      scrollToSection(picker.value);
+      picker.selectedIndex = 0;
+    });
+    picker.parentElement.hidden = false;
+  }
+
   // Smooth scroll on click
   navLinks.forEach((link) => {
     link.addEventListener("click", function (e) {
       e.preventDefault();
-      const targetId = this.getAttribute("data-section");
-      const target = document.getElementById(targetId);
-      if (target) {
-        target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-      }
+      scrollToSection(link.dataset.section);
     });
   });
 
@@ -902,21 +901,9 @@ document.querySelectorAll('.logo-item[role="button"]').forEach((item) => {
 
     navLinks.forEach((link) => {
       const active = link.getAttribute("data-section") === currentSection;
-      const newlyActive = active && !link.classList.contains("active");
       link.classList.toggle("active", active);
       if (active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
-      if (newlyActive) {
-        // On narrow screens, keep the active link visible within the
-        // horizontally scrollable primary navbar.
-        if (window.matchMedia && window.matchMedia("(max-width: 767.98px)").matches) {
-          link.scrollIntoView({
-            block: "nearest",
-            inline: "center",
-            behavior: prefersReducedMotion() ? "auto" : "smooth",
-          });
-        }
-      }
     });
   }
 

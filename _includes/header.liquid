@@ -125,6 +125,11 @@
             {% endif %}
           {% endfor %}
           {% if page.permalink == '/' %}
+            <li class="nav-item section-picker" hidden>
+              <select id="section-picker" aria-label="Sections">
+                <option value="" disabled selected>Sections</option>
+              </select>
+            </li>
             {% if site.announcements.enabled %}
               <li class="nav-item section-nav-item">
                 <a href="#sec-news" class="nav-link section-nav-link" data-section="sec-news">News</a>

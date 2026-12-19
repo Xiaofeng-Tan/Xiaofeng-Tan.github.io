@@ -29,7 +29,7 @@
   lab_at: "HY @ Tencent"
   logo: "/assets/img/hy-logo.png"
   role: "Research intern"
-  period: "2026.03 - Present"
+  period: "2026.03 - 2026.11"
   location: "Shenzhen, CN"
   flag: "🇨🇳"
   topic: "RLHF, RLVR, AIGC"
@@ -40,6 +40,8 @@
     - "Jiaxin Lin (Mentor)"
     - "Rui Chen"
   outputs:
+    - name: "Getting Space Right (ICLR'27)"
+      url: "https://xiaofeng-tan.github.io/projects/spatialcritic/"
 
 - institution: "Tencent Inc."
   abbr: YouTu
@@ -110,6 +112,8 @@
       url: "https://xiaofeng-tan.github.io/projects/EasyTune/index.html"
     - name: "MotionRFT (TPAMI'26)"
       url: "https://xiaofeng-tan.github.io/projects/MotionRFT/index.html"
+    - name: "Think with Motion (ICLR'27)"
+      url: "https://openreview.net/forum?id=En7eV0AnzL"
 
 - institution: "Shenzhen University"
   abbr: SZU

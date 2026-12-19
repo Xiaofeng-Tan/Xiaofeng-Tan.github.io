@@ -5,13 +5,14 @@
   const controllers = new WeakMap();
   const active = new Set();
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const easing = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const easing = "cubic-bezier(0.3, 0.08, 0.25, 1)";
 
   function create(element, body, options) {
     if (controllers.has(element)) return controllers.get(element);
     let desiredOpen = options.isOpen();
     let heightAnimation = null;
     let bodyAnimation = null;
+    let measuredBodyHeight = 0;
     let generation = 0;
 
     function cancel() {
@@ -31,15 +32,18 @@
     }
 
     function setOpen(open, animate = true) {
+      if (!animate || media.matches) {
+        desiredOpen = open;
+        finish();
+        return;
+      }
+      // Sample the running animation before cancelling it so a second click
+      // reverses from the current height and opacity.
       const startHeight = element.getBoundingClientRect().height;
       const startOpacity = options.isOpen() ? parseFloat(getComputedStyle(body).opacity) || 0 : 0;
       cancel();
       desiredOpen = open;
       options.sync(open);
-      if (!animate || media.matches) {
-        finish();
-        return;
-      }
 
       // Keep content in layout during collapse, and clip it to the animated box.
       options.setOpen(true);
@@ -47,12 +51,18 @@
       element.classList.toggle("is-closing", !open);
       element.style.height = "auto";
       const endHeight = open ? element.getBoundingClientRect().height : options.closedHeight();
+      measuredBodyHeight = body.offsetHeight;
+      const distance = Math.abs(endHeight - startHeight);
+      if (distance < 0.5) {
+        finish();
+        return;
+      }
       element.style.height = `${startHeight}px`;
-      const duration = Math.min(420, Math.max(260, 260 + Math.abs(endHeight - startHeight) * 0.14));
+      const duration = Math.min(420, 170 + Math.sqrt(distance) * 10);
       const token = generation;
       heightAnimation = element.animate([{ height: `${startHeight}px` }, { height: `${endHeight}px` }], { duration, easing, fill: "both" });
       bodyAnimation = body.animate([{ opacity: startOpacity }, { opacity: open ? 1 : 0 }], {
-        duration: open ? duration : Math.min(180, duration),
+        duration,
         easing,
         fill: "both",
       });
@@ -73,11 +83,11 @@
     controllers.set(element, controller);
     options.sync(desiredOpen);
 
-    // Nested disclosures, image loads, and wrapping can change a parent's
-    // target height while opening. Retarget from the current rendered frame.
+    // Revealing a hidden panel also fires ResizeObserver. Only retarget if
+    // the content actually changed since the opening measurement.
     if (window.ResizeObserver) {
       new ResizeObserver(() => {
-        if (heightAnimation && desiredOpen) setOpen(true);
+        if (heightAnimation && desiredOpen && body.offsetHeight !== measuredBodyHeight) setOpen(true);
       }).observe(body);
     }
     return controller;
@@ -121,6 +131,23 @@
     return controller;
   }
 
+  function enhanceTimeline(panel, trigger) {
+    panel.hidden = true;
+    return create(panel, panel.querySelector(".detail-card-inner"), {
+      isOpen: () => !panel.hidden,
+      setOpen: (open) => {
+        panel.hidden = !open;
+        panel.classList.toggle("active", open);
+      },
+      closedHeight: () => 0,
+      sync: (open) => {
+        panel.inert = !open;
+        trigger.classList.toggle("active", open);
+        trigger.setAttribute("aria-expanded", String(open));
+      },
+    });
+  }
+
   function enhancePanel(panel, triggers) {
     const body = document.createElement("div");
     body.className = "smooth-disclosure-body";
@@ -146,6 +173,7 @@
   media.addEventListener("change", () => active.forEach((controller) => controller.finish()));
   window.SiteDisclosure = {
     enhanceDetails,
+    enhanceTimeline,
     enhancePanel,
     get: (element) => controllers.get(element),
     settle: () => active.forEach((controller) => controller.finish()),

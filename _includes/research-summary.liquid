@@ -1,6 +1,6 @@
 <h2 id="sec-research-summary" class="section-title">
-  <span data-language="en" lang="en">🧭 Research Summary</span>
-  <span data-language="zh" lang="zh-CN">🧭 研究总结</span>
+  <span data-language="en" lang="en">Research Summary</span>
+  <span data-language="zh" lang="zh-CN">研究总结</span>
 </h2>
 <div class="research-summary-section">
   <div class="clearfix research-summary">
@@ -21,6 +21,8 @@
             fine-tuning; and <a href="{{ '/projects/EasyTune/index.html' | relative_url }}">EasyTune</a> (ICLR 2026) improves alignment with
             substantially less memory. Building on this, <a href="{{ '/projects/MotionRFT/index.html' | relative_url }}">MotionRFT</a> (IEEE TPAMI
             2026) extends post-training across motion representations, improving HY Motion’s FID by 23.3%.
+            In <a href="https://openreview.net/forum?id=En7eV0AnzL">Think with Motion</a> (ICLR 2027), we model each person's motion separately
+            from their relative geometry to unify motion understanding and generation for individuals and interacting pairs.
           </p>
         </li>
         <li class="research-trajectory__item">
@@ -38,12 +40,12 @@
         <li class="research-trajectory__item">
           <div class="research-trajectory__meta"><span>2026～Present</span>{% include research-logo-tags.liquid group="spatial" %}</div>
           <p>
-            At <strong>Tencent HY</strong>, I study the reliability of reward supervision and learning progression, collaborating with Jiaxin Lin at
+            At <strong>Tencent HY</strong>, I studied the reliability of reward supervision and learning progression, collaborating with Jiaxin Lin at
             <strong>Tencent</strong>, and with Prof. <a href="https://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a>,
             <a href="https://yuanhaobo.me/">Haobo Yuan</a>, and <a href="https://vllab.ucmerced.edu/people/">Tiancheng Shen</a> as a remote visiting
-            student at <strong>UC Merced</strong>. Our <a href="{{ '/projects/spatialcritic/' | relative_url }}">SpatialCritic</a> (ICLR 2027, average rating 3.33, under
-            review) addresses these challenges in spatial generation, achieving 95.08% spatial-preference verification accuracy on our SpaRW-Eval
-            benchmark.
+            student at <strong>UC Merced</strong>. In <a href="{{ '/projects/spatialcritic/' | relative_url }}">Getting Space Right</a>
+            (<a href="https://openreview.net/forum?id=rDGEZVbqqc">ICLR 2027</a>), our SpatialCritic uses visual tools to verify spatial relations
+            in generated images, achieving 95.08% spatial-preference verification accuracy on SpaRW-Eval.
           </p>
         </li>
       </ol>
@@ -78,6 +80,7 @@
             2026）无需微调即可对齐预训练生成模型；<a href="{{ '/projects/EasyTune/index.html' | relative_url }}">EasyTune</a>（ICLR
             2026）在提升对齐效果的同时大幅降低显存开销。在此基础上，<a href="{{ '/projects/MotionRFT/index.html' | relative_url }}">MotionRFT</a
             >（IEEE TPAMI 2026）将后训练拓展至不同动作表示，使 HY Motion 的 FID 改善 23.3%。
+            在 <a href="https://openreview.net/forum?id=En7eV0AnzL">Think with Motion</a>（ICLR 2027）中，我们将每个人的动作与人物间的相对几何关系分开表示，在同一框架中实现单人和双人交互动作的理解与生成。
           </p>
         </li>
         <li class="research-trajectory__item">
@@ -99,9 +102,8 @@
             在 <strong>Tencent HY</strong>，我进一步研究奖励监督的可靠性与学习进程，与 <strong>Tencent</strong> 的 Jiaxin Lin
             合作，并以远程访问学生身份与 <strong>UC Merced</strong> 的
             <a href="https://faculty.ucmerced.edu/mhyang/">Ming-Hsuan Yang</a> 教授、<a href="https://yuanhaobo.me/">Haobo Yuan</a
-            >、<a href="https://vllab.ucmerced.edu/people/">Tiancheng Shen</a> 合作。我们提出的
-            <a href="{{ '/projects/spatialcritic/' | relative_url }}">SpatialCritic</a>（ICLR 2027 在审，
-            评审均分 3.33）针对空间生成中的这些问题，在我们构建的空间偏好评测基准 SpaRW-Eval 上实现 95.08% 的验证准确率。
+            >、<a href="https://vllab.ucmerced.edu/people/">Tiancheng Shen</a> 合作。在
+            <a href="{{ '/projects/spatialcritic/' | relative_url }}">Getting Space Right</a>（<a href="https://openreview.net/forum?id=rDGEZVbqqc">ICLR 2027</a>）中，我们提出 SpatialCritic，利用视觉工具核验生成图像中的空间关系，在 SpaRW-Eval 上达到 95.08% 的空间偏好判断准确率。
           </p>
         </li>
       </ol>

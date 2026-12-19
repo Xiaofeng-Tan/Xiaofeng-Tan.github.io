@@ -108,8 +108,12 @@ html[lang="zh-CN"]
   letter-spacing: 0;
 }
 
-html[lang="zh-CN"] article :is(p, li, td, th, summary, .interest-card, .service-details, .detail-field-value, .detail-title-meta, .compact-card-body),
-html[lang="zh-CN"] footer :is(p, li, span) {
+/* The homepage supplies its own Chinese reading and metadata line heights. */
+html[lang="zh-CN"]
+  :where(body:not(.about-page))
+  article
+  :is(p, li, td, th, summary, .interest-card, .service-details, .detail-field-value, .detail-title-meta, .compact-card-body),
+html[lang="zh-CN"] :where(body:not(.about-page)) footer :is(p, li, span) {
   line-height: 1.42 !important;
   letter-spacing: 0;
 }

@@ -114,7 +114,8 @@ layout: default
   <!-- News -->
   {% if page.news and site.announcements.enabled %}
     <h2 id="sec-news" class="section-title">
-      <span>👀 News</span>
+      <span data-language="en" lang="en">News</span>
+      <span data-language="zh" lang="zh-CN">最新动态</span>
     </h2>
     {% include news.liquid %}
   {% endif %}
@@ -122,7 +123,7 @@ layout: default
   <!-- Education Experience - Logo Timeline Style -->
   <div class="timeline-section education-section">
     <h2 id="sec-education" class="section-title">
-      <span>👨🏻‍🎓 Education Experience</span>
+      <span>Education Experience</span>
     </h2>
     <p class="timeline-expand-hint">Click a school below to expand details.</p>
 
@@ -142,7 +143,15 @@ layout: default
           <div class="logo-text-group">
             <span class="logo-label">{{ education.school }}</span>
             <span class="logo-role">{{ education.role_short | default: education.degree }}</span>
-            <span class="logo-year">{{ education.year }}</span>
+            <span class="logo-meta-row">
+              <span class="logo-year">{{ education.year }}</span>
+              {% if education.location -%}
+                <span class="logo-location">
+                  {{- education.flag | default: '📍' }}
+                  {{ education.location -}}
+                </span>
+              {%- endif %}
+            </span>
           </div>
         </div>
       {% endfor %}
@@ -240,7 +249,7 @@ layout: default
   <!-- Research Experience - Logo Timeline Style -->
   <div class="timeline-section">
     <h2 id="sec-research" class="section-title">
-      <span>🔬 Research Experience</span>
+      <span>Research Experience</span>
     </h2>
     <p class="timeline-expand-hint">Click an institution below to expand details.</p>
 
@@ -396,7 +405,7 @@ layout: default
   <!-- Selected papers -->
   {% if page.selected_papers %}
     <h2 id="sec-publications" class="section-title">
-      <span>📖 Selected Publications</span>
+      <span>Selected Publications</span>
     </h2>
     {% include publication_overview.liquid %}
     {% include selected_papers.liquid %}
@@ -404,7 +413,7 @@ layout: default
 
   <!-- Service -->
   <h2 id="sec-service" class="section-title">
-    <span>📋 Service</span>
+    <span>Service</span>
   </h2>
   <div class="service-section">
     <ul class="service-list">
@@ -425,9 +434,9 @@ layout: default
   <!-- Selected Honors -->
   {% if site.data.honors %}
     <h2 id="sec-honors" class="section-title">
-      <span>🌟 Selected Honors</span>
+      <span>Selected Honors</span>
     </h2>
-    <details class="honors-disclosure">
+    <details class="honors-disclosure" aria-labelledby="sec-honors">
       <summary class="section-disclosure-control">
         {% include publication-toggle-hint.liquid %}
       </summary>
@@ -454,8 +463,8 @@ layout: default
                   <details class="compact-card">
                     <summary>
                       <span class="compact-title">
-                        <span data-language="en" lang="en">{{ honor.title_en }}</span>
-                        <span data-language="zh" lang="zh-CN">{{ honor.title_zh }}</span> </span
+                        <span data-language="en" lang="en">{{ honor.title_en | replace: '<br>', ' ' }}</span>
+                        <span data-language="zh" lang="zh-CN">{{ honor.title_zh | remove: '<br>' }}</span> </span
                       ><span class="year">{{ honor.year }}</span>
                     </summary>
                     <div class="compact-card-body">
@@ -522,8 +531,7 @@ layout: default
 
   <!-- Misc -->
   <h2 id="sec-life" class="section-title">
-    <span data-language="en" lang="en">🏠 Misc</span>
-    <span data-language="zh" lang="zh-CN">🏠 生活</span>
+    <span>Misc</span>
   </h2>
   <details class="misc-section">
     <summary class="section-disclosure-control">

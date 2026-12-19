@@ -2994,7 +2994,7 @@ html[data-theme="dark"] .top-reviewer {
 }
 
 /* ========== 响应式设计 - 移动端 ========== */
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   /* 页面标题 */
   .post-header {
     padding: 0;
@@ -5633,7 +5633,7 @@ html[data-theme="dark"] .education-ranking-value {
   width: 100%;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   .logo-row--research {
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: 0.6rem;
@@ -5834,7 +5834,7 @@ html[data-theme="dark"] .publications .links a + a::before {
   color: #46515d;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
   .publications .bibliography li {
     margin-bottom: 0.65rem;
   }
@@ -6004,81 +6004,11 @@ html[data-theme="dark"] .service-details {
   color: #8b949e;
 }
 
-/* Keep every part of an announcement on one compact scale. The language
- * wrapper, links, and inline emphasis otherwise pick up separate inherited
- * rules and can appear smaller than the surrounding sentence. */
-.about-page .news .news-content,
-.about-page .news .news-content *,
-.about-page .news .news-title {
-  font-size: 0.82rem !important;
-  line-height: 1.4 !important;
-}
-
-.about-page .news .news-content a,
-.about-page .news .news-title {
-  color: var(--primary);
-  font-weight: 400;
-}
-
-.about-page .news .news-content .presentation-distinction {
-  color: #a3293a;
-  font-weight: 700;
-}
-
-html[data-theme="dark"] .about-page .news .news-content .presentation-distinction {
-  color: #f0a0a9;
-}
-
-/* Final News scale: use the same font, size, and line-height for the complete
- * sentence and its inline links. Weight is inherited so links do not appear
- * visually smaller or heavier than the surrounding text. */
-.about-page .news .news-item-text,
-.about-page .news .news-item-text .news-content,
-.about-page .news .news-item-text .news-content * {
-  font-family: inherit !important;
-  font-size: 0.82rem !important;
-  line-height: 1.4 !important;
-}
-
-.about-page .news .news-item-text {
-  font-weight: 400 !important;
-}
-
-.about-page .news .news-item-text .news-content a,
-.about-page .news .news-item-text .news-content em,
-.about-page .news .news-item-text .news-content span:not(.presentation-distinction) {
-  font-weight: inherit !important;
-}
-
 .about-page .news .news-item-text .presentation-distinction {
   color: #a3293a !important;
   font-weight: 700 !important;
 }
 
 html[data-theme="dark"] .about-page .news .news-item-text .presentation-distinction {
-  color: #f0a0a9 !important;
-}
-
-/* Final News typography override: the complete announcement, including
- * linked phrases and inline emphasis, uses one compact reading scale. */
-.about-page .news .news-content,
-.about-page .news .news-content a,
-.about-page .news .news-content strong,
-.about-page .news .news-content em,
-.about-page .news .news-content span {
-  font-size: 0.82rem !important;
-  line-height: 1.4 !important;
-}
-
-.about-page .news .news-content a {
-  font-weight: 400 !important;
-}
-
-.about-page .news .news-content .presentation-distinction {
-  color: #a3293a !important;
-  font-weight: 700 !important;
-}
-
-html[data-theme="dark"] .about-page .news .news-content .presentation-distinction {
   color: #f0a0a9 !important;
 }

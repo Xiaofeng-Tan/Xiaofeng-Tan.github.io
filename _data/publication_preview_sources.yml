@@ -39,3 +39,7 @@ spatial-fig4.webp:
   source: SpatialReward/figures/fig4_new.pdf
   figure: 4
   description: Spatial preference dataset construction; exported intact from the user-authorized local figure.
+think-with-motion-fig4.webp:
+  source: https://openreview.net/forum?id=En7eV0AnzL
+  figure: 4
+  description: Architecture of I²MoT, from page 6 of the ICLR 2027 submission (CC BY 4.0).

@@ -29,10 +29,11 @@
   contents:
     - title: Research Intern
       institution: Tencent HY（混元）, Shenzhen, China
-      year: 2026.03 - Present
+      year: 2026.03 - 2026.11
       description:
         - Mentored by Jiaxin Lin; collaborated with Rui Chen.
         - Research on RLHF, RLVR, AIGC.
+        - <a href="https://openreview.net/forum?id=rDGEZVbqqc">Getting Space Right (ICLR 2027, first author)</a>.
     - title: Remote Visiting Student
       institution: University of California, Merced (UC Merced), Merced, CA (Remote)
       year: 2026.04 - Present
