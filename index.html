@@ -498,18 +498,19 @@ function revealAndCopyContact(button, text, label) {
 </script>
 
 <!-- ======================== Doraemon Desk Pet ========================
-     Sprite assets are stored locally under /assets/pet/doraemon/, used here
-     purely for personal & non-commercial educational fun.
+     The WebGL model follows the local sprite sheet, which also serves as
+     the fallback when WebGL is unavailable.
 
      This file is included via {% include doraemon-pet.html %}
      so that kramdown does NOT touch the inline <style>/<script> blocks
      (which would otherwise be wrapped in <p> and break the animation).
 ================================================================ -->
 <div id="dora-pet" class="dora-pet" aria-label="Doraemon desk pet">
-  <div class="dora-sprite" title="Drag me / double-click to switch state"></div>
+  <div class="dora-sprite" role="button" tabindex="0" aria-label="Doraemon" title="Drag to move · Click to change pose"></div>
 </div>
 
-<p><button id="dora-bell" class="dora-bell-btn" type="button" aria-label="Open Doraemon panel" title="Doraemon">🔔</button></p>
+<p><button id="dora-rotate" class="dora-rotate-btn" type="button" aria-controls="dora-pet" aria-label="Rotate Doraemon" hidden=""></button>
+<button id="dora-bell" class="dora-bell-btn" type="button" aria-label="Open Doraemon panel" title="Doraemon">🔔</button></p>
 
 <div id="dora-panel" class="dora-panel" role="dialog" aria-label="Doraemon states">
   <div class="dora-panel-header">
@@ -551,6 +552,10 @@ function revealAndCopyContact(button, text, label) {
     user-select: none;
     -webkit-user-select: none;
   }
+  .dora-pet,
+  .dora-pet .dora-sprite {
+    transition: none;
+  }
   .dora-pet.is-hidden {
     display: none;
   }
@@ -583,6 +588,7 @@ function revealAndCopyContact(button, text, label) {
     animation: dora-play var(--sprite-duration) steps(var(--sprite-frames)) infinite;
     filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
     pointer-events: auto;
+    touch-action: none;
     cursor: grab;
   }
   .dora-pet[data-facing="-1"] .dora-sprite {
@@ -590,6 +596,36 @@ function revealAndCopyContact(button, text, label) {
   }
   .dora-pet.is-dragging .dora-sprite {
     cursor: grabbing;
+  }
+  .dora-sprite.is-3d {
+    animation: none;
+    background-image: none;
+    image-rendering: auto;
+    filter: none;
+  }
+  .dora-sprite:focus-visible {
+    outline: 3px solid #1689d1;
+    outline-offset: 3px;
+    border-radius: 24px;
+  }
+  .dora-sprite canvas {
+    display: block;
+    position: relative;
+    top: -12px;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+  .dora-sprite.is-3d::before {
+    content: "";
+    position: absolute;
+    inset: 89% 10% 0;
+    background: radial-gradient(ellipse, rgba(14, 35, 62, 0.26), transparent 70%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dora-sprite {
+      animation: none;
+    }
   }
 
   @keyframes dora-play {
@@ -601,7 +637,8 @@ function revealAndCopyContact(button, text, label) {
     }
   }
 
-  /* Bell button (opens panel) */
+  /* Desk pet controls */
+  .dora-rotate-btn,
   .dora-bell-btn {
     position: fixed;
     right: 16px;
@@ -620,6 +657,7 @@ function revealAndCopyContact(button, text, label) {
       transform 0.15s ease,
       box-shadow 0.15s ease;
   }
+  .dora-rotate-btn:hover,
   .dora-bell-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
@@ -628,6 +666,61 @@ function revealAndCopyContact(button, text, label) {
     background: #4a3f1f;
     border-color: rgba(255, 255, 255, 0.08);
     color: #fff;
+  }
+  .dora-rotate-btn {
+    right: 66px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: #f2f7fc;
+    color: #174b79;
+    border-color: #c7d9e9;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .dora-rotate-btn::after {
+    content: "";
+    width: 25px;
+    height: 25px;
+    background: currentColor;
+    --orbit-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 2 6 5.5v7l6 3.5 6-3.5v-7L12 2Zm-6 3.5L12 9l6-3.5M12 9v7M3.5 12.5C2.5 13.2 2 14 2 15c0 2.6 4.5 4.5 10 4.5s10-1.9 10-4.5c0-1-.5-1.8-1.5-2.5M9.5 17 12 19.5 9.5 22'/%3E%3C/svg%3E");
+    -webkit-mask: var(--orbit-icon) center / contain no-repeat;
+    mask: var(--orbit-icon) center / contain no-repeat;
+    pointer-events: none;
+  }
+  [data-theme="dark"] .dora-rotate-btn {
+    background: #1b3046;
+    color: #b8dcff;
+    border-color: #416180;
+  }
+  .dora-rotate-btn:focus-visible {
+    outline: 2px solid #1689d1;
+    outline-offset: 3px;
+  }
+  .dora-rotate-btn:active {
+    cursor: grabbing;
+    transform: none;
+  }
+  .dora-rotate-btn:is(:hover, :focus-visible):not(:active)::before {
+    content: attr(aria-label);
+    position: absolute;
+    right: calc(100% + 10px);
+    white-space: nowrap;
+    font: 13px/1.4 system-ui, sans-serif;
+    background: inherit;
+    border: inherit;
+    border-radius: 6px;
+    padding: 5px 9px;
+    pointer-events: none;
+  }
+  .dora-rotate-btn[hidden] {
+    display: none;
+  }
+  @media (max-width: 1139.98px) {
+    .dora-rotate-btn {
+      display: none;
+    }
   }
   @media (max-width: 768px) {
     .dora-bell-btn {
@@ -784,6 +877,7 @@ function revealAndCopyContact(button, text, label) {
     var pet = document.getElementById("dora-pet");
     if (!pet) return;
     var sprite = pet.querySelector(".dora-sprite");
+    var rotateBtn = document.getElementById("dora-rotate");
     var bellBtn = document.getElementById("dora-bell");
     var sound = document.getElementById("dora-sound");
     var panel = document.getElementById("dora-panel");
@@ -791,6 +885,27 @@ function revealAndCopyContact(button, text, label) {
     var stateBtns = panel.querySelectorAll(".dora-state-btn");
     var ringBtn = panel.querySelector(".dora-ring");
     var resumeBtn = panel.querySelector(".dora-resume");
+
+    // Only load the renderer when the page margin is wide enough for the pet.
+    var wideScreen = window.matchMedia("(min-width: 1140px)");
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var view = { azimuth: 0, elevation: 0, active: false };
+    var renderModel;
+    var loadingModel = false;
+    function loadModel() {
+      if (!wideScreen.matches || loadingModel) return;
+      loadingModel = true;
+      import("/assets/js/doraemon-3d.js?980b6b15f0404c293e456a5b8c0592a9")
+        .then(function (module) {
+          renderModel = module.createPet(sprite);
+          updateHint();
+        })
+        .catch(function (error) {
+          console.warn("Using the desk pet sprite instead of WebGL:", error);
+        });
+    }
+    loadModel();
+    wideScreen.addEventListener("change", loadModel);
 
     // === States: row, frames, duration (ms) ===
     var STATES = {
@@ -853,9 +968,8 @@ function revealAndCopyContact(button, text, label) {
     var current = "idle";
     var nextStateAt = 0;
     var lastTs = 0;
-    var dragging = false;
-    var dragOffsetX = 0,
-      dragOffsetY = 0;
+    var gesture = null;
+    var placed = false;
     var hidden = false;
     var manualUntil = 0;
     var MANUAL_HOLD = 6000;
@@ -866,8 +980,9 @@ function revealAndCopyContact(button, text, label) {
       return Math.max(minX, Math.min(maxX, x));
     }
     function clampY(y) {
-      var maxY = Math.max(0, window.innerHeight - SPRITE_H - 4);
-      return Math.max(0, Math.min(maxY, y));
+      var margin = 12 * SCALE;
+      var maxY = Math.max(margin, window.innerHeight - SPRITE_H - margin);
+      return Math.max(margin, Math.min(maxY, y));
     }
 
     function applyTransform() {
@@ -929,7 +1044,7 @@ function revealAndCopyContact(button, text, label) {
       var dt = Math.min(64, ts - lastTs);
       lastTs = ts;
 
-      if (!dragging && !hidden) {
+      if (!gesture && !hidden && wideScreen.matches && !reducedMotion.matches) {
         if (velX !== 0) {
           posX += (velX * dt) / 1000;
           var b = getRoamBounds();
@@ -948,9 +1063,12 @@ function revealAndCopyContact(button, text, label) {
             setSpriteState(STATES.idle);
             nextStateAt = performance.now() + 1500 + Math.random() * 1500;
           }
+          applyTransform();
         }
         if (ts >= nextStateAt && ts >= manualUntil) pickNextState();
-        applyTransform();
+      }
+      if (renderModel && !hidden && wideScreen.matches) {
+        renderModel(ts, current, reducedMotion.matches, view);
       }
       requestAnimationFrame(tick);
     }
@@ -981,94 +1099,114 @@ function revealAndCopyContact(button, text, label) {
       nextStateAt = manualUntil;
     }
 
-    // === Drag interaction (with click-to-cycle detection) ===
-    // We treat a press-release as a "click" when the pointer hasn't moved
-    // beyond CLICK_MOVE_THRESHOLD pixels and the press lasted less than
-    // CLICK_TIME_THRESHOLD ms. A click cycles to the next state.
-    var CLICK_MOVE_THRESHOLD = 5;
-    var CLICK_TIME_THRESHOLD = 350;
-    var pressX = 0,
-      pressY = 0,
-      pressTs = 0,
-      petMoved = false;
-
-    function cycleState() {
-      var idx = STATE_ORDER.indexOf(current);
-      var next = STATE_ORDER[(idx + 1) % STATE_ORDER.length];
-      applyManualState(next);
+    // Pointer capture keeps rotation continuous outside the small hit target.
+    function updateHint() {
+      var zh = document.documentElement.lang === "zh-CN";
+      rotateBtn.hidden = hidden || !renderModel;
+      rotateBtn.setAttribute("aria-label", zh ? "拖动旋转哆啦 · 单击转 45°" : "Drag to rotate Doraemon · Click to turn 45°");
+      var hint = zh ? "拖动移位 · 单击切换动作" : "Drag to move · Click to change pose";
+      if (renderModel) {
+        hint = zh ? "拖动移位 · Shift + 拖动旋转" : "Drag to move · Shift + drag to rotate";
+        hint += view.active ? (zh ? " · 单击复位" : " · Click to reset") : (zh ? " · 单击切换动作" : " · Click to change pose");
+      }
+      sprite.title = hint;
+      sprite.setAttribute("aria-label", "Doraemon · " + hint);
     }
 
-    function onPointerDown(e) {
-      if (hidden) return;
-      dragging = true;
-      petMoved = false;
-      pet.classList.add("is-dragging");
-      var rect = pet.getBoundingClientRect();
-      var cx = e.clientX || (e.touches && e.touches[0].clientX);
-      var cy = e.clientY || (e.touches && e.touches[0].clientY);
-      dragOffsetX = cx - rect.left;
-      dragOffsetY = cy - rect.top;
-      pressX = cx;
-      pressY = cy;
-      pressTs = performance.now();
-      setSpriteState(STATES.jumping);
-      current = "jumping";
-      velX = 0;
-      facing = 1;
-      applyTransform();
+    function setView(horizontal, vertical, active) {
+      // Wrap to the shortest route back to the front and avoid flipping upside down.
+      view.azimuth = Math.atan2(Math.sin(horizontal), Math.cos(horizontal));
+      view.elevation = Math.max(-0.38, Math.min(0.38, vertical));
+      if (view.active !== active) {
+        view.active = active;
+        updateHint();
+      }
+    }
+
+    function activatePet() {
+      if (view.active) return setView(0, 0, false);
+      applyManualState(STATE_ORDER[(STATE_ORDER.indexOf(current) + 1) % STATE_ORDER.length]);
+    }
+
+    document.addEventListener("site-language-changed", updateHint);
+    sprite.addEventListener("pointerenter", updateHint);
+    sprite.addEventListener("focus", updateHint);
+    sprite.addEventListener("webglcontextlost", function () {
+      renderModel = null;
+      setView(0, 0, false);
+      updateHint();
+    }, true);
+    sprite.addEventListener("keydown", function (e) {
+      if (gesture || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "Enter" || e.key === " ") {
+        if (!e.repeat) activatePet();
+      } else if (view.active && e.key === "Escape") {
+        setView(0, 0, false);
+      } else return;
       e.preventDefault();
-    }
-    function onPointerMove(e) {
-      if (!dragging) return;
-      var cx = e.clientX || (e.touches && e.touches[0].clientX);
-      var cy = e.clientY || (e.touches && e.touches[0].clientY);
-      if (cx == null) return;
-      if (!petMoved && (Math.abs(cx - pressX) > CLICK_MOVE_THRESHOLD || Math.abs(cy - pressY) > CLICK_MOVE_THRESHOLD)) {
-        petMoved = true;
-      }
-      posX = clampX(cx - dragOffsetX);
-      var top = cy - dragOffsetY;
-      posY = clampY(window.innerHeight - top - SPRITE_H);
-      applyTransform();
-    }
-    function onPointerUp() {
-      if (!dragging) return;
-      dragging = false;
-      pet.classList.remove("is-dragging");
-      var heldFor = performance.now() - pressTs;
-      var wasClick = !petMoved && heldFor < CLICK_TIME_THRESHOLD;
-      if (wasClick) {
-        // Click -> cycle to the next state, no drop-back animation needed.
-        cycleState();
-        return;
-      }
-      // Real drag: gradually fall back to the ground line.
-      var dropAnim = function () {
-        if (posY > GROUND_OFFSET + 1) {
-          posY = Math.max(GROUND_OFFSET, posY - 8);
-          applyTransform();
-          requestAnimationFrame(dropAnim);
-        } else {
-          posY = GROUND_OFFSET;
-          applyTransform();
-          nextStateAt = performance.now() + 600;
-        }
+    });
+
+    function startGesture(e) {
+      if (hidden || gesture || e.button !== 0 || !e.isPrimary) return;
+      if (e.currentTarget === rotateBtn) panel.classList.remove("is-open");
+      gesture = {
+        id: e.pointerId,
+        rotate: !!renderModel && (e.currentTarget === rotateBtn || e.shiftKey),
+        x: e.clientX,
+        y: e.clientY,
+        left: posX,
+        bottom: posY,
+        azimuth: view.azimuth,
+        elevation: view.elevation,
+        moved: false,
       };
-      dropAnim();
+      e.currentTarget.setPointerCapture(e.pointerId);
+      pet.classList.add("is-dragging");
+      velX = 0;
+    }
+    function moveGesture(e) {
+      if (!gesture || gesture.id !== e.pointerId) return;
+      var dx = e.clientX - gesture.x;
+      var dy = e.clientY - gesture.y;
+      if (!gesture.moved) {
+        if (Math.hypot(dx, dy) < 5) return;
+        gesture.moved = true;
+      }
+      if (gesture.rotate) {
+        if (renderModel) setView(gesture.azimuth + dx * Math.PI / 150, gesture.elevation + dy / 130, true);
+      } else {
+        placed = true;
+        posX = clampX(gesture.left + dx);
+        posY = clampY(gesture.bottom - dy);
+        applyTransform();
+      }
     }
 
-    sprite.addEventListener("mousedown", onPointerDown);
-    window.addEventListener("mousemove", onPointerMove);
-    window.addEventListener("mouseup", onPointerUp);
-    sprite.addEventListener("touchstart", onPointerDown, { passive: false });
-    window.addEventListener("touchmove", onPointerMove, { passive: false });
-    window.addEventListener("touchend", onPointerUp);
-
-    // Single-click on sprite (without drag) -> cycle through states.
-    // Detection lives inside onPointerUp so it works for touch too;
-    // we just suppress the synthesized 'click' default here.
-    sprite.addEventListener("click", function (e) {
-      e.preventDefault();
+    var draggedHandle = false;
+    function finishGesture(e) {
+      if (!gesture || gesture.id !== e.pointerId) return;
+      var finished = gesture;
+      gesture = null;
+      pet.classList.remove("is-dragging");
+      if (e.currentTarget === rotateBtn) {
+        draggedHandle = finished.moved;
+      } else if (!finished.moved && e.type === "pointerup") activatePet();
+    }
+    [sprite, rotateBtn].forEach(function (target) {
+      target.addEventListener("pointerdown", startGesture);
+      target.addEventListener("pointermove", moveGesture);
+      target.addEventListener("pointerup", finishGesture);
+      target.addEventListener("pointercancel", finishGesture);
+      target.addEventListener("lostpointercapture", finishGesture);
+    });
+    rotateBtn.addEventListener("click", function (e) {
+      // Pointer capture can deliver a click after a drag. Keyboard clicks have detail 0.
+      if (e.detail && draggedHandle) return;
+      panel.classList.remove("is-open");
+      setView(view.azimuth + Math.PI / 4, view.elevation, true);
+    });
+    rotateBtn.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setView(0, 0, false);
     });
 
     // Bell button: toggle panel; shift-click hides the pet
@@ -1076,6 +1214,7 @@ function revealAndCopyContact(button, text, label) {
       if (e.shiftKey) {
         hidden = !hidden;
         pet.classList.toggle("is-hidden", hidden);
+        updateHint();
         bellBtn.textContent = hidden ? "🔕" : "🔔";
         return;
       }
@@ -1177,7 +1316,9 @@ function revealAndCopyContact(button, text, label) {
       if (sound) {
         try {
           sound.currentTime = 0;
-          sound.play();
+          sound.play().catch(function (error) {
+            if (error.name !== "AbortError") console.warn("Could not play the desk pet bell:", error);
+          });
         } catch (err) {}
       }
       applyManualState("waving");
@@ -1189,10 +1330,13 @@ function revealAndCopyContact(button, text, label) {
       setActiveBtn("");
     });
 
+    var previousWidth = window.innerWidth;
     window.addEventListener("resize", function () {
+      var atEdge = posX >= previousWidth - SPRITE_W - ROAM_PADDING - 1;
+      previousWidth = window.innerWidth;
       syncViewportMetrics();
-      posX = clampX(posX);
-      posY = clampY(posY);
+      posX = atEdge && !gesture ? getRoamBounds().maxX : clampX(posX);
+      posY = placed ? clampY(posY) : GROUND_OFFSET;
       applyTransform();
     });
 
@@ -1871,6 +2015,17 @@ function revealAndCopyContact(button, text, label) {
                 </div>
               
 
+              
+                <div class="detail-field detail-field--wide">
+                  <span class="detail-field-label">Works</span>
+                  <span class="detail-field-value">
+                    
+                      
+                        <a href="https://xiaofeng-tan.github.io/projects/spatialcritic/" target="_blank" class="output-link">Getting Space Right (ICLR'27)</a>
+                      
+                    
+                  </span>
+                </div>
               
             </div>
           </div>
@@ -4686,7 +4841,7 @@ function revealAndCopyContact(button, text, label) {
   <!-- Page-level Last Updated -->
   <div class="page-last-updated">
     <i class="fas fa-clock" aria-hidden="true"></i>
-    <span>Last updated: <time datetime="2026-12-19T10:54:28+00:00">December 19, 2026</time></span>
+    <span>Last updated: <time datetime="2026-12-20T05:47:37+00:00">December 20, 2026</time></span>
   </div>
 </article>
 
@@ -4728,7 +4883,7 @@ function revealAndCopyContact(button, text, label) {
       <span class="translation-disclaimer" data-language="zh" lang="zh-CN">注：中文内容由机器翻译生成，仅供参考，准确性不作保证。</span>
       
       
-        Last updated: December 19, 2026.
+        Last updated: December 20, 2026.
       
     </div>
   </footer>
