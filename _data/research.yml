@@ -23,6 +23,8 @@
     - name: "Tiancheng Shen"
       url: ""
   outputs:
+    - name: "Getting Space Right (ICLR'27)"
+      url: "https://xiaofeng-tan.github.io/projects/spatialcritic/"
 
 - institution: "Tencent Inc."
   abbr: HY
