@@ -25,6 +25,10 @@
               <span class="navbar-brand-separator"> · </span>
               <span class="navbar-brand-name-zh" lang="zh-CN">{{ site.Chinese_name }}</span>
             {% endif %}
+            {% if site.Chinese_name_traditional %}
+              <span class="navbar-brand-separator"> · </span>
+              <span class="navbar-brand-name-zh" lang="zh-Hant">{{ site.Chinese_name_traditional }}</span>
+            {% endif %}
           {% endif %}
         </a>
       {% elsif site.enable_navbar_social %}

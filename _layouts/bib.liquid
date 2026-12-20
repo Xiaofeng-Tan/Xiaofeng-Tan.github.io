@@ -187,21 +187,16 @@
           {%- if presentation_label == 'Spotlight' -%}
             {%- assign abbr_icon = '🏆 ' -%}
           {%- endif -%}
-          {%- if site.data.venues[entry.abbr] -%}
-            <span class="venue-abbr" style="color: {{ site.data.venues[entry.abbr].color }};">
-              {{- abbr_icon -}}
-              {{- entry.abbr }}
-              {{ entry.year -}}
-              {{- presentation_highlight -}}</span
-            ><span class="venue-separator">|</span>
-          {% else %}
-            <span class="venue-abbr">
-              {{- abbr_icon -}}
-              {{- entry.abbr }}
-              {{ entry.year -}}
-              {{- presentation_highlight -}}</span
-            ><span class="venue-separator">|</span>
-          {% endif %}
+          <span class="venue-abbr" {% if site.data.venues[entry.abbr] %}style="color: {{ site.data.venues[entry.abbr].color }};"{% endif %}>
+            {{- abbr_icon -}}
+            {{- entry.abbr }}
+            {{ entry.year -}}
+            {{- presentation_highlight -}}
+          </span>
+          {%- if entry.review_scores %}
+            <span class="presentation-statistics text-nowrap">Review scores: {{ entry.review_scores | escape }}</span>
+          {%- endif -%}
+          <span class="venue-separator">|</span>
         {%- endif -%}
         <span class="publication-venue-text">{{ periodical | strip }}</span>
         {% if entry.presentation %}

@@ -871,6 +871,16 @@
   }
 }
 
+@media screen and (max-width: 579.98px) {
+  .about-page .post-title > .name-separator {
+    display: none;
+  }
+  .about-page .post-title .name-variants {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
 @media screen and (max-width: 359.98px) {
   body > .container[role="main"] {
     padding-left: 16px;

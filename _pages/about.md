@@ -23,10 +23,10 @@ I am a final-year M.Sc. student in the [PALM Lab](https://palm.seu.edu.cn/) at [
 My research focuses on RL, AIGC, and world models, especially human-centric perception, generation, and understanding. I also serve as a reviewer for ICML (Gold Reviewer), NeurIPS (Top Reviewer), AAAI, ICLR, IJCAI, TMLR, and IJDSA.
 </div>
 
-<p class="opportunities-intro" markdown="0">I am looking for <strong>Ph.D.</strong> opportunities starting in Fall 2027. If you are interested in collaborating on RL or AIGC, please feel free to reach out via 📧 <button type="button" class="contact-reveal" onclick="revealAndCopyContact(this, 'xiaofengtan@seu.edu.cn', 'Email')">Show email</button> or 💬 <button type="button" class="contact-reveal" onclick="revealAndCopyContact(this, 'txf_06_20', 'WeChat ID')">Show WeChat ID</button> 😊. You can find more about my background in my <a href="{{ '/cv/' | relative_url }}?lang=en">CV</a> / <a href="{{ '/cv/' | relative_url }}?lang=zh"><span style="font-family: 'Songti SC', 'STSong', 'SimSun', serif; color: inherit;">中文简历</span></a>.</p>
+<p class="opportunities-intro" markdown="0">I am looking for <strong>Ph.D.</strong> opportunities starting in Fall 2027. If you are interested in collaborating on RL or AIGC, please feel free to reach out via 📧 <button type="button" class="contact-reveal" onclick="revealAndCopyContact(this, 'xiaofengtan@seu.edu.cn', 'Email')">Show email</button> or 💬 <button type="button" class="contact-reveal" onclick="revealAndCopyContact(this, 'txf_06_20', 'WeChat ID')">Show WeChat ID</button> 😊. For more about my background, see my CV in <a href="{{ '/cv/' | relative_url }}?lang=en">English</a> or <a href="{{ '/cv/' | relative_url }}?lang=zh">Chinese</a>.</p>
 
 <div class="intro-language-switch">
-  <button type="button" class="intro-language-toggle" data-language-target="zh" aria-label="点击跳转简体中文版">点击跳转简体中文版</button>
+  <button type="button" class="intro-language-toggle" data-language-target="zh">Switch to Simplified Chinese</button>
 </div>
 
 </div>

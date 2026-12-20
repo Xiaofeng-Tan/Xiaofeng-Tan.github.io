@@ -23,7 +23,13 @@ layout: default
       {% endif %}
       {% if site.Chinese_name %}
         <span class="name-separator">·</span>
-        <span class="chinese-name">{{ site.Chinese_name }}</span>
+        <span class="name-variants">
+          <span class="chinese-name" lang="zh-Hans">{{ site.Chinese_name }}</span>
+          {% if site.Chinese_name_traditional %}
+            <span class="name-separator">·</span>
+            <span class="chinese-name" lang="zh-Hant">{{ site.Chinese_name_traditional }}</span>
+          {% endif %}
+        </span>
       {% endif %}
     </h1>
 
