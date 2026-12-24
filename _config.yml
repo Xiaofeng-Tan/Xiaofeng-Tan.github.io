@@ -2,12 +2,11 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: Xiaofeng Tan · 谭晓锋 · 譚曉鋒
+title: Xiaofeng Tan · 谭晓锋
 first_name: Xiaofeng
 middle_name:
 last_name: Tan
 Chinese_name: 谭晓锋
-Chinese_name_traditional: 譚曉鋒
 email: xiaofengtan@seu.edu.cn
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Xiaofeng Tan is an AI researcher working on reinforcement learning, generative AI, world models, and human-centric perception, generation, and understanding.
