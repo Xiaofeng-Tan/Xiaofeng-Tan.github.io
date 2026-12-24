@@ -136,9 +136,14 @@ html[lang="zh-CN"]
   letter-spacing: 0;
 }
 
-/* Preserve the handwritten Chinese name as an intentional exception. */
-html[lang="zh-CN"] :is(.post-title .chinese-name, .chinese-handwriting) {
+/* Keep the Simplified name handwritten and use standard Kai for Traditional. */
+html[lang="zh-CN"] :is(.post-title .chinese-name[lang="zh-Hans"], .chinese-handwriting) {
   font-family: "Gu Xingshu", "Long Cang", cursive;
+}
+
+html .about-page .post-title .chinese-name[lang="zh-Hant"],
+#navbar .navbar-brand .navbar-brand-name-zh[lang="zh-Hant"] {
+  font-family: "DFKai-SB", "標楷體", "Kaiti TC", "BiauKai", "KaiTi", "STKaiti", serif;
 }
 
 [data-language="zh"] {

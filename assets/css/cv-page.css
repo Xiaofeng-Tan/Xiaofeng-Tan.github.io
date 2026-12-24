@@ -94,10 +94,6 @@ body.cv-page #navbar .navbar-brand-name-en {
   font-family: var(--cv-font) !important;
 }
 
-body.cv-page #navbar .navbar-brand-name-zh {
-  font-family: "Songti SC", "STSong", "SimSun", serif !important;
-}
-
 body.cv-page #navbar .navbar-nav > .nav-item > .nav-link,
 body.cv-page #navbar .navbar-nav > .nav-item > .language-toggle {
   font-size: 0.82rem;
